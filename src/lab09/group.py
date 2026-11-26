@@ -57,12 +57,14 @@ def load_students(path: str | Path) -> list[dict]:
 
             raw_gpa = row.get("gpa")
             if raw_gpa is None or not str(raw_gpa).strip():
-                raise ValueError(f"Строка {line_num}: отсутствует значение 'gpa'")
+                raise ValueError(
+                    f"Строка {line_num}: отсутствует значение 'gpa'")
 
             try:
                 row["gpa"] = float(raw_gpa)
             except ValueError:
-                raise ValueError(f"Строка {line_num}: 'gpa' должно быть числом")
+                raise ValueError(
+                    f"Строка {line_num}: 'gpa' должно быть числом")
 
             try:
                 students.append(student_from_dict(row))
@@ -95,7 +97,8 @@ def save_students(path: str | Path, students: list[dict]) -> None:
         try:
             validated_rows.append(student_to_dict(student))
         except ValueError as e:
-            raise ValueError(f"Ошибка при сохранении записи {i + 1}: {e}") from e
+            raise ValueError(
+                f"Ошибка при сохранении записи {i + 1}: {e}") from e
 
     file_path = Path(path)
     ensure_parent_dir(file_path)
@@ -117,11 +120,18 @@ def add_student(path: str | Path, student: dict) -> None:
         None
 
     Raises:
-        ValueError: Невалидная запись
+        ValueError: 
+            Невалидная запись
+            Студент с ФИО уже существует
     '''
     new_student = student_to_dict(student)
     ensure_storage(path)
     students = load_students(path)
+
+    if any(s["fio"] == new_student["fio"] for s in students):
+        raise ValueError(
+            f"Студент с ФИО '{new_student['fio']}' уже существует")
+
     students.append(new_student)
     save_students(path, students)
 
@@ -235,3 +245,48 @@ def update_student(path: str | Path, fio: str, **fields) -> bool:
             return True
 
     return False
+
+
+def stats(path: str | Path) -> dict:
+    '''★ Собирает статистику по студентам из CSV-хранилища.
+
+    Args:
+        path: Путь к CSV-файлу хранилища
+
+    Returns:
+        Словарь со статистикой (count, min_gpa, max_gpa, avg_gpa, groups, top_5_students)
+
+    Raises:
+        FileNotFoundError
+        ValueError
+    '''
+    students = load_students(path)
+
+    if not students:
+        return {
+            "count": 0,
+            "min_gpa": None,
+            "max_gpa": None,
+            "avg_gpa": None,
+            "groups": {},
+            "top_5_students": [],
+        }
+
+    gpas = [s["gpa"] for s in students]
+    groups: dict[str, int] = {}
+    for s in students:
+        grp = s["group"]
+        groups[grp] = groups.get(grp, 0) + 1
+
+    top_students = sorted(students, key=lambda s: (-s["gpa"], s["fio"]))[:5]
+
+    return {
+        "count": len(students),
+        "min_gpa": min(gpas),
+        "max_gpa": max(gpas),
+        "avg_gpa": sum(gpas) / len(gpas),
+        "groups": groups,
+        "top_5_students": [
+            {"fio": s["fio"], "gpa": s["gpa"]} for s in top_students
+        ],
+    }
