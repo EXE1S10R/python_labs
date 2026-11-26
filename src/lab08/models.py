@@ -3,7 +3,7 @@ from datetime import date
 STUDENT_FIELDS = ("fio", "birthdate", "group", "gpa")
 
 
-def validate_student(rec: dict, *, today: str|None = None) -> None:
+def validate_student(rec: dict, *, today: str | None = None) -> None:
     '''Проверяет словарь с данными студента на корректность ключей и значений.
 
     Args:
@@ -38,15 +38,18 @@ def validate_student(rec: dict, *, today: str|None = None) -> None:
 
     b_str = rec["birthdate"]
     if not isinstance(b_str, str):
-        raise ValueError("Поле 'birthdate' должно быть строкой формата YYYY-MM-DD")
+        raise ValueError(
+            "Поле 'birthdate' должно быть строкой формата YYYY-MM-DD")
 
     if len(b_str) != 10 or b_str[4] != "-" or b_str[7] != "-":
-        raise ValueError("Поле 'birthdate' должно соответствовать формату YYYY-MM-DD")
+        raise ValueError(
+            "Поле 'birthdate' должно соответствовать формату YYYY-MM-DD")
 
     try:
         b_date = date.fromisoformat(b_str)
     except ValueError:
-        raise ValueError(f"Некорректная или несуществующая дата рождения: '{b_str}'")
+        raise ValueError(
+            f"Некорректная или несуществующая дата рождения: '{b_str}'")
 
     if today is None:
         ref_date = date.today()
@@ -54,7 +57,8 @@ def validate_student(rec: dict, *, today: str|None = None) -> None:
         try:
             ref_date = date.fromisoformat(today)
         except ValueError:
-            raise ValueError(f"Некорректная или несуществующая дата референса: '{today}'")
+            raise ValueError(
+                f"Некорректная или несуществующая дата референса: '{today}'")
     if b_date > ref_date:
         raise ValueError(f"Дата рождения ещё не наступила")
 
@@ -63,7 +67,8 @@ def validate_student(rec: dict, *, today: str|None = None) -> None:
         raise ValueError("Поле 'gpa' должно быть int или float")
 
     if not (0 <= gpa <= 5):
-        raise ValueError(f"Поле 'gpa' должно быть в диапазоне от 0 до 5, получено: {gpa}")
+        raise ValueError(
+            f"Поле 'gpa' должно быть в диапазоне от 0 до 5, получено: {gpa}")
 
 
 def make_student(fio: str, birthdate: str, group: str, gpa: float | int) -> dict:
@@ -119,7 +124,7 @@ def student_age(rec: dict, today: date | None = None) -> int:
         except ValueError:
             raise ValueError(f"Некорректная или несуществующая дата референса: '{today}'")
     else:
-        ref_date = date.today()
+        ref_date = today
 
     if b_date > ref_date:
         raise ValueError(f"Дата рождения ещё не наступила")
