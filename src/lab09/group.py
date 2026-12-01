@@ -129,8 +129,7 @@ def add_student(path: str | Path, student: dict) -> None:
     students = load_students(path)
 
     if any(s["fio"] == new_student["fio"] for s in students):
-        raise ValueError(
-            f"Студент с ФИО '{new_student['fio']}' уже существует")
+        raise ValueError(f"Студент с ФИО '{new_student['fio']}' уже существует")
 
     students.append(new_student)
     save_students(path, students)
