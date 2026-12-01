@@ -23,7 +23,7 @@ def main():
         p_find = subparsers.add_parser("find", help="Найти студентов по подстроке в ФИО")
         p_find.add_argument("--q", required=True, help="Подстрока для поиска")
 
-        p_remove = subparsers.add_parser("remove", help="Удалить студентов по точному ФИО")
+        p_remove = subparsers.add_parser("remove", help="Удалить студентов по полному ФИО")
         p_remove.add_argument("--fio", required=True, help="ФИО студента для удаления")
 
         p_update = subparsers.add_parser("update", help="Обновить поля существующей записи")
