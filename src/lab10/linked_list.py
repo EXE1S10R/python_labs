@@ -113,3 +113,39 @@ def ll_repr(head: Node) -> str:
         cur = cur.next
 
     return ansString + "None"
+
+
+def ll_middle(head: Node | None) -> Node | None:
+    '''★ Возвращает средний узел односвязного списка
+    
+    Args:
+        head: Связанный список (Node)
+
+    Returns:
+        Элемент Node в центре списка или None
+    '''
+    slow = head
+    fast = head
+    while fast is not None and fast.next is not None:
+        slow = slow.next
+        fast = fast.next.next
+    return slow
+
+
+def ll_has_cycle(head: Node | None) -> bool:
+    '''★ Проверяет наличие цикла в списке (алгоритм Флойда)
+    
+    Args:
+            head: Связанный список (Node)
+    
+    Returns:
+        True если цикл есть, иначе False
+    '''
+    slow = head
+    fast = head
+    while fast is not None and fast.next is not None:
+        slow = slow.next
+        fast = fast.next.next
+        if slow is fast:
+            return True
+    return False
