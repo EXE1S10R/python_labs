@@ -4,6 +4,13 @@ class Node:
         self.next = next
 
 
+class DoublyNode:
+    def __init__(self, value, prev=None, next=None):
+        self.value = value
+        self.prev = prev
+        self.next = next
+
+
 def ll_from_list(values: list) -> Node | None:
     if not values:
         return None
@@ -117,7 +124,7 @@ def ll_repr(head: Node) -> str:
 
 def ll_middle(head: Node | None) -> Node | None:
     '''★ Возвращает средний узел односвязного списка
-    
+
     Args:
         head: Связанный список (Node)
 
@@ -134,10 +141,10 @@ def ll_middle(head: Node | None) -> Node | None:
 
 def ll_has_cycle(head: Node | None) -> bool:
     '''★ Проверяет наличие цикла в списке (алгоритм Флойда)
-    
+
     Args:
             head: Связанный список (Node)
-    
+
     Returns:
         True если цикл есть, иначе False
     '''
@@ -149,3 +156,64 @@ def ll_has_cycle(head: Node | None) -> bool:
         if slow is fast:
             return True
     return False
+
+
+def dll_from_list(values: list) -> DoublyNode | None:
+    '''★ Собирает двусвязный список из обычного списка.
+
+    Args:
+        values: Список элементов
+
+    Returns:
+        Двусвязный список или None
+    '''
+    if not values:
+        return None
+
+    head = DoublyNode(values[0])
+    cur = head
+    for el in values[1:]:
+        cur.next = DoublyNode(el, prev=cur)
+        cur = cur.next
+
+    return head
+
+
+def dll_append(head: DoublyNode | None, value) -> DoublyNode:
+    '''★ Добавляет элемент в конец двусвязного списка.
+    Args:
+        head: Двусвязный список
+        value: Значение которое надо вставить
+
+    Returns:
+        Двусвязный список или None
+    '''
+    if head is None:
+        return DoublyNode(value)
+
+    cur = head
+    while cur.next is not None:
+        cur = cur.next
+
+    cur.next = DoublyNode(value, prev=cur)
+    return head
+
+
+def dll_repr(head: DoublyNode | None) -> str:
+    '''★ Строковое представление: None <- [A] <-> [B] <-> [C] -> None.
+    Args:
+        head: Двусвязный список
+    
+    Returns:
+        Строка формата:  None <- [A] <-> [B] <-> [C] -> None
+    '''
+    if head is None:
+        return "None"
+
+    parts = []
+    cur = head
+    while cur is not None:
+        parts.append(f"[{cur.value}]")
+        cur = cur.next
+
+    return "None <- " + " <-> ".join(parts) + " -> None"
