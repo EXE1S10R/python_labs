@@ -45,7 +45,7 @@ def ll_length(head: Node) -> int:
     return ln
 
 
-def ll_prepend(head: Node, value) -> Node:
+def ll_prepend(head: Node | None, value) -> Node:
     return Node(value, head)
 
 
