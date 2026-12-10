@@ -1,0 +1,5 @@
+operation,n,list,deque/ll,speedup
+queue_pop(0)_vs_popleft,10000,0.006073,0.000287,21.17
+queue_pop(0)_vs_popleft,100000,0.972487,0.004692,207.28
+prepend_insert(0)_vs_ll,10000,0.017931,0.002208,8.12
+prepend_insert(0)_vs_ll,100000,1.8559,0.020533,90.39
